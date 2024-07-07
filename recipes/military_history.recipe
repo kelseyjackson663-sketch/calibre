@@ -57,10 +57,11 @@ class milthist(BasicNewsRecipe):
         if dt:
             self.timefmt = ' [' + self.tag_to_string(dt).strip() + ']'
         edit = issue.find('h2', attrs={'id':'from-the-editor'})
-        if edit.findNext('p'):
-            self.description = self.tag_to_string(edit.findNext('p'))
-        if edit.findPrevious('figure'):
-            self.cover_url = edit.findPrevious('figure').img['src']
+        if edit and edit.findParent('div'):
+            self.description = self.tag_to_string(edit.findParent('div'))
+        cov = issue.find('figure', attrs={'class':lambda x: x and 'wp-block-image' in x.split()})
+        if cov:
+            self.cover_url = cov.img['src']
         div = issue.find('div', attrs={'class':lambda x: x and 'entry-content' in x.split()})
 
         feeds = []
